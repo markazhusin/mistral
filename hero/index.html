@@ -2,30 +2,39 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f3ebdd">
+<meta name="color-scheme" content="light">
 <title>Forma — три системы, один портрет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #06060e;
-    --bg-2: #0a0a18;
-    --ink: #f2f1ff;
-    --ink-dim: #a3a1c4;
-    --accent: #7c6cff;
-    --accent-2: #46e0c0;
-    --accent-3: #ffb86b;
-    --line: rgba(255, 255, 255, 0.08);
-    --card: rgba(255, 255, 255, 0.04);
-    --font: "Inter", "SF Pro Display", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --pine: #013230;
+    --pine-72: #013230b8;
+    --pine-56: #0132308f;
+    --pine-34: #01323057;
+    --pine-18: #0132302e;
+    --pine-12: #0132301f;
+    --pine-06: #0132300f;
+    --paper: #f3ebdd;
+    --paper-raised: #fbf6ec;
+    --signal: #ff6a1f;
+    --signal-ink: #b93f0c;
+    --signal-soft: #ff6a1f24;
+    --serif: "Lora", "Iowan Old Style", Palatino, Georgia, serif;
+    --sans: "Raleway", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
-
   body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font);
+    background: var(--paper);
+    color: var(--pine);
+    font-family: var(--sans);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
@@ -45,9 +54,10 @@
     inset: 0;
     z-index: -3;
     background:
-      radial-gradient(120% 90% at 70% 10%, #14142e 0%, transparent 55%),
-      radial-gradient(100% 80% at 15% 90%, #101a2c 0%, transparent 50%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      radial-gradient(58% 46% at 78% 12%, rgba(255, 106, 31, 0.09) 0%, rgba(255, 106, 31, 0) 100%),
+      radial-gradient(52% 44% at 8% 92%, rgba(1, 50, 48, 0.07) 0%, rgba(1, 50, 48, 0) 100%),
+      radial-gradient(36% 30% at 50% 55%, rgba(185, 63, 12, 0.04) 0%, rgba(185, 63, 12, 0) 100%),
+      var(--paper);
   }
 
   #stars {
@@ -58,106 +68,72 @@
     height: 100%;
   }
 
-  .aurora {
-    position: absolute;
-    z-index: -2;
-    width: 55vmax;
-    height: 55vmax;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.32;
-    pointer-events: none;
-    will-change: transform;
-  }
-
-  .aurora--1 {
-    background: radial-gradient(circle, #5b48ff 0%, transparent 65%);
-    top: -18vmax;
-    right: -12vmax;
-    animation: drift1 26s ease-in-out infinite alternate;
-  }
-
-  .aurora--2 {
-    background: radial-gradient(circle, #1ec9a7 0%, transparent 65%);
-    bottom: -22vmax;
-    left: -14vmax;
-    opacity: 0.2;
-    animation: drift2 32s ease-in-out infinite alternate;
-  }
-
-  .aurora--3 {
-    background: radial-gradient(circle, #ff9d5c 0%, transparent 60%);
-    top: 30%;
-    left: 42%;
-    width: 30vmax;
-    height: 30vmax;
-    opacity: 0.1;
-    animation: drift3 22s ease-in-out infinite alternate;
-  }
-
-  @keyframes drift1 { to { transform: translate(-9vmax, 7vmax) scale(1.15); } }
-  @keyframes drift2 { to { transform: translate(10vmax, -6vmax) scale(1.1); } }
-  @keyframes drift3 { to { transform: translate(-8vmax, -9vmax) scale(0.85); } }
-
   .hero__grid {
     position: absolute;
     inset: 0;
     z-index: -1;
     background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      linear-gradient(var(--pine-06) 1px, transparent 1px),
+      linear-gradient(90deg, var(--pine-06) 1px, transparent 1px);
     background-size: 72px 72px;
-    mask-image: radial-gradient(90% 80% at 50% 40%, black 0%, transparent 78%);
-    -webkit-mask-image: radial-gradient(90% 80% at 50% 40%, black 0%, transparent 78%);
-    opacity: 0.5;
+    mask-image: radial-gradient(92% 84% at 50% 42%, black 0%, transparent 80%);
+    -webkit-mask-image: radial-gradient(92% 84% at 50% 42%, black 0%, transparent 80%);
+  }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.004 0 0 0 0 0.196 0 0 0 0 0.188 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   .nav {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 28px clamp(20px, 5vw, 72px);
+    padding: 22px clamp(20px, 5vw, 72px);
     opacity: 0;
-    animation: fadeDown 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    animation: fadeDown 0.9s var(--ease) 0.1s forwards;
   }
 
   .nav__logo {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     text-decoration: none;
-    color: var(--ink);
+    color: var(--pine);
   }
 
-  .nav__logo span { color: var(--accent-2); }
+  .nav__logo span { color: var(--signal); }
 
   .nav__cta {
     font-size: 14px;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--paper-raised);
     text-decoration: none;
-    padding: 10px 22px;
+    padding: 11px 24px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(8px);
-    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    background: var(--pine);
+    transition: transform 0.3s var(--ease);
   }
 
-  .nav__cta:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.32);
-    transform: translateY(-1px);
-  }
+  .nav__cta:hover { transform: translateY(-1px); }
 
   .hero__inner {
+    position: relative;
+    z-index: 1;
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     align-items: center;
     gap: clamp(24px, 4vw, 64px);
-    padding: 12px clamp(20px, 5vw, 72px) 48px;
-    max-width: 1440px;
+    padding: 8px clamp(20px, 5vw, 72px) 40px;
+    max-width: 1280px;
     width: 100%;
     margin: 0 auto;
   }
@@ -166,53 +142,53 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--ink-dim);
-    padding: 9px 18px;
+    color: var(--pine-72);
+    padding: 10px 18px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--pine-18);
+    background: var(--paper-raised);
     opacity: 0;
-    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    animation: fadeUp 0.8s var(--ease) 0.25s forwards;
   }
 
   .eyebrow__dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--accent-2);
-    box-shadow: 0 0 12px var(--accent-2);
+    background: var(--signal);
     animation: pulse 2.4s ease-in-out infinite;
   }
 
   @keyframes pulse {
     0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.35); opacity: 0.6; }
+    50% { transform: scale(1.4); opacity: 0.55; }
   }
 
   .title {
-    margin-top: 26px;
-    font-size: clamp(42px, 6.4vw, 92px);
-    line-height: 1.02;
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    margin-top: 24px;
+    font-family: var(--serif);
+    font-size: clamp(44px, 6.2vw, 88px);
+    line-height: 1.04;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   .title .word {
     display: inline-block;
     overflow: hidden;
     vertical-align: bottom;
-    padding-bottom: 0.12em;
-    margin-bottom: -0.12em;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
   }
 
   .title .word > span {
     display: inline-block;
-    transform: translateY(115%) rotate(4deg);
-    animation: wordIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform: translate3d(0, 115%, 0) rotate(3deg);
+    animation: wordIn 0.95s var(--ease) forwards;
   }
 
   .title .word:nth-child(1) > span { animation-delay: 0.45s; }
@@ -223,44 +199,37 @@
   .title .word:nth-child(6) > span { animation-delay: 0.95s; }
   .title .word:nth-child(7) > span { animation-delay: 1.05s; }
 
+  @keyframes wordIn {
+    to { transform: translate3d(0, 0, 0) rotate(0deg); }
+  }
+
   .title .grad {
-    background: linear-gradient(92deg, var(--accent) 0%, #b8a8ff 40%, var(--accent-2) 80%);
-    background-size: 200% 100%;
+    background: linear-gradient(92deg, var(--signal) 0%, var(--signal-ink) 90%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: wordIn 1s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards,
-               shimmer 5s ease-in-out 2s infinite alternate;
-  }
-
-  @keyframes wordIn {
-    to { transform: translateY(0) rotate(0deg); }
-  }
-
-  @keyframes shimmer {
-    to { background-position: 100% 0; }
   }
 
   .lede {
-    margin-top: 28px;
-    max-width: 52ch;
-    font-size: clamp(16px, 1.5vw, 19px);
+    margin-top: 26px;
+    max-width: 50ch;
+    font-size: clamp(16px, 1.45vw, 19px);
     line-height: 1.65;
-    color: var(--ink-dim);
+    color: var(--pine-72);
     opacity: 0;
-    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+    animation: fadeUp 0.9s var(--ease) 1.2s forwards;
   }
 
-  .lede strong { color: var(--ink); font-weight: 600; }
+  .lede strong { color: var(--pine); font-weight: 600; }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
-    margin-top: 38px;
+    gap: 14px;
+    margin-top: 36px;
     opacity: 0;
-    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+    animation: fadeUp 0.9s var(--ease) 1.35s forwards;
   }
 
   .btn {
@@ -270,63 +239,53 @@
     gap: 10px;
     font-size: 16px;
     font-weight: 600;
-    color: #0a0a18;
+    color: var(--paper-raised);
     text-decoration: none;
-    padding: 17px 34px;
+    padding: 17px 32px;
     border-radius: 999px;
-    background: linear-gradient(94deg, #8f7dff 0%, #6e5bff 45%, #46e0c0 130%);
-    background-size: 170% 100%;
-    box-shadow: 0 10px 34px rgba(110, 91, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    background: var(--pine);
     overflow: hidden;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+    transition: transform 0.35s var(--ease);
     will-change: transform;
-  }
-
-  .btn:hover {
-    box-shadow: 0 16px 48px rgba(110, 91, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 
   .btn::after {
     content: "";
     position: absolute;
     top: 0;
-    left: -80%;
-    width: 50%;
+    left: 0;
+    width: 40%;
     height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-    transform: skewX(-20deg);
-    animation: sheen 3.6s ease-in-out 2.4s infinite;
+    background: linear-gradient(100deg, transparent, rgba(251, 246, 236, 0.35), transparent);
+    transform: translate3d(-160%, 0, 0) skewX(-18deg);
+    animation: sheen 4.2s var(--ease) 2.4s infinite;
   }
 
   @keyframes sheen {
-    0% { left: -80%; }
-    45%, 100% { left: 140%; }
+    0% { transform: translate3d(-160%, 0, 0) skewX(-18deg); }
+    42%, 100% { transform: translate3d(420%, 0, 0) skewX(-18deg); }
   }
 
-  .btn__arrow { transition: transform 0.3s; }
-  .btn:hover .btn__arrow { transform: translateX(5px); }
+  .btn__arrow { transition: transform 0.3s var(--ease); }
+  .btn:hover .btn__arrow { transform: translate3d(5px, 0, 0); }
 
   .btn--ghost {
-    color: var(--ink);
+    color: var(--pine);
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: none;
+    border: 1px solid var(--pine-34);
   }
 
   .btn--ghost::after { display: none; }
 
-  .btn--ghost:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.34);
-  }
+  .btn--ghost:hover { background: var(--pine-06); }
 
   .chips {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 44px;
+    margin-top: 42px;
     opacity: 0;
-    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s forwards;
+    animation: fadeUp 0.9s var(--ease) 1.5s forwards;
   }
 
   .chip {
@@ -335,189 +294,166 @@
     gap: 9px;
     font-size: 13.5px;
     font-weight: 500;
-    color: var(--ink-dim);
-    padding: 10px 16px;
+    color: var(--pine-72);
+    padding: 11px 16px;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: var(--card);
-    backdrop-filter: blur(6px);
-    transition: color 0.3s, border-color 0.3s, transform 0.3s;
+    border: 1px solid var(--pine-18);
+    background: var(--paper-raised);
+    transition: transform 0.3s var(--ease), border-color 0.3s;
   }
 
-  .chip:hover {
-    color: var(--ink);
-    border-color: rgba(255, 255, 255, 0.28);
-    transform: translateY(-2px);
-  }
+  .chip:hover { transform: translate3d(0, -2px, 0); border-color: var(--pine-34); }
 
   .chip b {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    padding: 3px 8px;
-    border-radius: 6px;
+    text-transform: uppercase;
+    color: var(--signal-ink);
   }
-
-  .chip:nth-child(1) b { color: var(--accent-3); background: rgba(255, 184, 107, 0.12); }
-  .chip:nth-child(2) b { color: var(--accent-2); background: rgba(70, 224, 192, 0.12); }
-  .chip:nth-child(3) b { color: var(--accent); background: rgba(124, 108, 255, 0.14); }
 
   .emblem {
     position: relative;
-    width: min(46vw, 560px);
+    width: min(44vw, 540px);
     aspect-ratio: 1;
     justify-self: center;
     opacity: 0;
-    animation: emblemIn 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+    animation: emblemIn 1.5s var(--ease-out) 0.6s forwards;
   }
 
   @keyframes emblemIn {
-    from { opacity: 0; transform: scale(0.82) rotate(-8deg); }
+    from { opacity: 0; transform: scale(0.86) rotate(-6deg); }
     to { opacity: 1; transform: scale(1) rotate(0deg); }
   }
 
   .emblem svg { width: 100%; height: 100%; overflow: visible; }
 
-  .ring { transform-origin: 300px 300px; }
+  .ring { transform-origin: 300px 300px; will-change: transform; }
 
-  .ring--a { animation: spin 46s linear infinite; }
-  .ring--b { animation: spinRev 64s linear infinite; }
-  .ring--c { animation: spin 90s linear infinite; }
+  .ring--a { animation: spin 60s linear infinite; }
+  .ring--b { animation: spinRev 80s linear infinite; }
+  .ring--c { animation: spin 110s linear infinite; }
 
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes spinRev { to { transform: rotate(-360deg); } }
 
-  .ring__track {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.1);
-    stroke-width: 1;
-  }
+  .ring__track { fill: none; stroke: var(--pine-18); stroke-width: 1; }
 
   .ring__dash {
     fill: none;
-    stroke-width: 1.5;
+    stroke-width: 1.4;
     stroke-linecap: round;
-    stroke-dasharray: 0.6 18;
-    opacity: 0.75;
+    stroke-dasharray: 0.6 20;
+    opacity: 0.7;
   }
 
   .glyph {
-    font-size: 20px;
-    fill: rgba(242, 241, 255, 0.65);
-    font-family: var(--font);
+    font-family: var(--serif);
+    font-size: 21px;
+    fill: var(--pine-72);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
   .digit {
+    font-family: var(--sans);
     font-size: 17px;
     font-weight: 600;
-    fill: rgba(242, 241, 255, 0.55);
-    font-family: var(--font);
+    fill: var(--pine-56);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
-  .core {
-    transform-origin: 300px 300px;
-    animation: corePulse 5s ease-in-out infinite;
-  }
+  .core { transform-origin: 300px 300px; animation: corePulse 6s ease-in-out infinite; }
 
   @keyframes corePulse {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
+    50% { transform: scale(1.045); }
   }
 
-  .core__halo {
-    fill: url(#coreGlow);
-    transform-origin: 300px 300px;
-    animation: breathe 4.2s ease-in-out infinite;
-  }
+  .core__halo { transform-origin: 300px 300px; animation: breathe 5s ease-in-out infinite; }
 
   @keyframes breathe {
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.18); }
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 0.95; transform: scale(1.12); }
   }
 
   .draw {
     fill: none;
-    stroke-width: 1.4;
+    stroke-width: 1.5;
     stroke-linecap: round;
     stroke-dasharray: 1200;
     stroke-dashoffset: 1200;
-    animation: draw 2.8s cubic-bezier(0.4, 0, 0.2, 1) 1.4s forwards;
+    animation: draw 2.6s cubic-bezier(.4, 0, .2, 1) 1.4s forwards;
   }
 
   @keyframes draw { to { stroke-dashoffset: 0; } }
 
   .node {
-    fill: #0b0b1c;
-    stroke-width: 1.4;
-    animation: nodeIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    fill: var(--paper-raised);
+    stroke: var(--signal);
+    stroke-width: 2;
+    transform-box: view-box;
+    animation: nodeIn 0.7s cubic-bezier(.34, 1.56, .64, 1) both;
   }
 
-  .node--1 { stroke: var(--accent-3); animation-delay: 2.2s; }
-  .node--2 { stroke: var(--accent-2); animation-delay: 2.35s; }
-  .node--3 { stroke: var(--accent); animation-delay: 2.5s; }
+  .node--1 { transform-origin: 300px 126px; animation-delay: 2.15s; }
+  .node--2 { transform-origin: 174px 401px; animation-delay: 2.3s; }
+  .node--3 { transform-origin: 426px 401px; animation-delay: 2.45s; }
 
   @keyframes nodeIn {
     from { opacity: 0; transform: scale(0); }
     to { opacity: 1; transform: scale(1); }
   }
 
-  .node { transform-origin: 300px 300px; }
-  .n1 { transform-origin: 300px 126px; }
-  .n2 { transform-origin: 174px 401px; }
-  .n3 { transform-origin: 426px 401px; }
-
   .emblem__tag {
     position: absolute;
+    z-index: 2;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: var(--ink-dim);
-    padding: 8px 14px;
+    color: var(--pine-72);
+    padding: 9px 14px;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(10, 10, 24, 0.72);
-    backdrop-filter: blur(8px);
+    border: 1px solid var(--pine-18);
+    background: var(--paper-raised);
     white-space: nowrap;
   }
 
-  .emblem__tag--1 { top: 6%; right: -2%; animation: tagFloat 7s ease-in-out infinite; }
-  .emblem__tag--2 { bottom: 16%; left: -6%; animation: tagFloat 8.5s ease-in-out 1.2s infinite; }
-  .emblem__tag--3 { bottom: -3%; right: 10%; animation: tagFloat 7.8s ease-in-out 2.1s infinite; }
+  .emblem__tag--1 { top: 5%; right: -2%; animation: tagFloat 7s ease-in-out infinite; }
+  .emblem__tag--2 { bottom: 15%; left: -6%; animation: tagFloat 8.5s ease-in-out 1.2s infinite; }
+  .emblem__tag--3 { bottom: -3%; right: 9%; animation: tagFloat 7.8s ease-in-out 2.1s infinite; }
 
   @keyframes tagFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -9px, 0); }
   }
 
   .layer { will-change: transform; }
-  .layer--1 { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-  .layer--2 { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-  .layer--3 { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 
   .scroll {
+    position: relative;
+    z-index: 1;
     align-self: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    padding-bottom: 30px;
+    padding-bottom: 26px;
     font-size: 11px;
-    letter-spacing: 0.22em;
+    font-weight: 600;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--ink-dim);
+    color: var(--pine-56);
     opacity: 0;
     animation: fadeUp 1s ease 2s forwards;
   }
 
   .scroll__line {
     width: 1px;
-    height: 44px;
-    background: linear-gradient(180deg, var(--ink-dim), transparent);
+    height: 42px;
+    background: var(--pine-18);
     position: relative;
     overflow: hidden;
   }
@@ -529,8 +465,8 @@
     top: -50%;
     width: 100%;
     height: 50%;
-    background: var(--ink);
-    animation: scrollDrop 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    background: var(--pine);
+    animation: scrollDrop 2.1s cubic-bezier(.65, 0, .35, 1) infinite;
   }
 
   @keyframes scrollDrop {
@@ -539,25 +475,25 @@
   }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(26px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translate3d(0, 24px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
   @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-18px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translate3d(0, -16px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
   @media (max-width: 980px) {
     .hero__inner {
       grid-template-columns: 1fr;
-      padding-top: 8px;
+      padding-top: 4px;
       gap: 8px;
     }
     .emblem {
-      width: min(78vw, 420px);
+      width: min(80vw, 400px);
       order: 2;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .emblem__tag--2 { left: 0; }
     .emblem__tag--1 { right: 0; }
@@ -576,13 +512,11 @@
 </head>
 <body>
 
-<section class="hero">
+<section class="hero" id="hero">
   <div class="hero__bg"></div>
-  <canvas id="stars"></canvas>
-  <div class="aurora aurora--1"></div>
-  <div class="aurora aurora--2"></div>
-  <div class="aurora aurora--3"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="hero__grid"></div>
+  <div class="grain" aria-hidden="true"></div>
 
   <nav class="nav">
     <a class="nav__logo" href="#">Forma<span>.</span></a>
@@ -610,7 +544,7 @@
       <div class="actions">
         <a class="btn" href="#register" id="magnetic">
           Получить портрет
-          <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
@@ -625,25 +559,17 @@
     </div>
 
     <div class="emblem" id="emblem">
-      <div class="layer layer--1" data-depth="10">
+      <div class="layer" data-depth="9">
         <svg viewBox="0 0 600 600" aria-hidden="true">
           <defs>
             <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#8f7dff" stop-opacity="0.55"/>
-              <stop offset="45%" stop-color="#6e5bff" stop-opacity="0.2"/>
-              <stop offset="100%" stop-color="#6e5bff" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#ff6a1f" stop-opacity="0.34"/>
+              <stop offset="45%" stop-color="#ff6a1f" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#ff6a1f" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="strokeA" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffb86b"/>
-              <stop offset="100%" stop-color="#ffb86b" stop-opacity="0.2"/>
-            </linearGradient>
-            <linearGradient id="strokeB" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#46e0c0"/>
-              <stop offset="100%" stop-color="#46e0c0" stop-opacity="0.2"/>
-            </linearGradient>
-            <linearGradient id="strokeC" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stop-color="#7c6cff"/>
-              <stop offset="100%" stop-color="#7c6cff" stop-opacity="0.2"/>
+            <linearGradient id="strokeSignal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff6a1f"/>
+              <stop offset="100%" stop-color="#ff6a1f" stop-opacity="0.35"/>
             </linearGradient>
           </defs>
 
@@ -652,38 +578,36 @@
           <circle cx="300" cy="300" r="154" class="ring__track"/>
 
           <g class="ring ring--c">
-            <circle cx="300" cy="300" r="270" class="ring__dash" stroke="url(#strokeA)"/>
+            <circle cx="300" cy="300" r="270" class="ring__dash" stroke="#ff6a1f" opacity="0.5"/>
             <g id="digits"></g>
           </g>
 
           <g class="ring ring--a">
-            <circle cx="300" cy="300" r="212" class="ring__dash" stroke="url(#strokeB)"/>
+            <circle cx="300" cy="300" r="212" class="ring__dash" stroke="#013230"/>
             <g id="glyphs"></g>
           </g>
 
           <g class="ring ring--b">
-            <circle cx="300" cy="300" r="154" class="ring__dash" stroke="url(#strokeC)"/>
             <g id="ticks"></g>
           </g>
 
-          <path class="draw" stroke="url(#strokeA)" d="M300 126 L174 401"/>
-          <path class="draw" stroke="url(#strokeB)" d="M174 401 L426 401" style="animation-delay: 1.7s"/>
-          <path class="draw" stroke="url(#strokeC)" d="M426 401 L300 126" style="animation-delay: 2s"/>
+          <path class="draw" stroke="#ff6a1f" d="M300 126 L174 401"/>
+          <path class="draw" stroke="#013230" d="M174 401 L426 401" style="animation-delay: 1.7s"/>
+          <path class="draw" stroke="#013230" d="M426 401 L300 126" style="animation-delay: 2s"/>
 
           <g class="core">
-            <circle class="core__halo" cx="300" cy="300" r="86"/>
-            <circle cx="300" cy="300" r="46" fill="#0b0b1c" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
-            <circle cx="300" cy="300" r="20" fill="url(#coreGlow)"/>
-            <text x="300" y="301" class="glyph" style="font-size: 19px; fill: #f2f1ff;">☉</text>
+            <circle class="core__halo" cx="300" cy="300" r="92" fill="url(#coreGlow)"/>
+            <circle cx="300" cy="300" r="46" fill="#fbf6ec" stroke="#0132302e" stroke-width="1.2"/>
+            <text x="300" y="302" class="glyph" style="font-size: 26px; fill: #013230;">☉</text>
           </g>
 
-          <circle class="node node--1 n1" cx="300" cy="126" r="7"/>
-          <circle class="node node--2 n2" cx="174" cy="401" r="7"/>
-          <circle class="node node--3 n3" cx="426" cy="401" r="7"/>
+          <circle class="node node--1" cx="300" cy="126" r="7"/>
+          <circle class="node node--2" cx="174" cy="401" r="7"/>
+          <circle class="node node--3" cx="426" cy="401" r="7"/>
         </svg>
       </div>
 
-      <div class="layer layer--2" data-depth="18">
+      <div class="layer" data-depth="16">
         <div class="emblem__tag emblem__tag--1">Личный год · 9 990 ₽</div>
         <div class="emblem__tag emblem__tag--2">Асцендент · 0,05°</div>
         <div class="emblem__tag emblem__tag--3">Тип · Профиль · Ворота</div>
@@ -699,79 +623,117 @@
 
 <script>
 (function () {
-  var canvas = document.getElementById("stars");
-  var ctx = canvas.getContext("2d");
-  var stars = [];
-  var mouse = { x: 0.5, y: 0.5 };
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function resize() {
-    canvas.width = canvas.offsetWidth * dpr;
-    canvas.height = canvas.offsetHeight * dpr;
-    build();
-  }
+  var hero = document.getElementById("hero");
+  var canvas = document.getElementById("stars");
+  var ctx = canvas.getContext("2d", { alpha: true });
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var stars = [];
+  var running = false;
+  var visible = true;
+  var mx = 0.5, my = 0.5;
+  var layers = [].slice.call(document.querySelectorAll(".layer"));
+  var rafId = 0;
+  var lastT = 0;
 
   function build() {
+    var w = hero.offsetWidth, h = hero.offsetHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    var count = Math.min(90, Math.floor((w * h) / 16000));
     stars = [];
-    var count = Math.floor((canvas.width * canvas.height) / (9000 * dpr));
     for (var i = 0; i < count; i++) {
       stars.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: (Math.random() * 1.3 + 0.3) * dpr,
-        a: Math.random() * 0.6 + 0.15,
-        tw: Math.random() * Math.PI * 2,
-        ts: 0.004 + Math.random() * 0.012,
+        r: (Math.random() * 1.2 + 0.4) * dpr,
+        a: Math.random() * 0.3 + 0.08,
+        tw: Math.random() * 6.28,
+        ts: 0.5 + Math.random() * 1.2,
         z: Math.random() * 0.8 + 0.2
       });
     }
   }
 
-  function tick() {
+  function frame(t) {
+    rafId = 0;
+    if (!running) return;
+    var dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
+    lastT = t;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    var ox = (mouse.x - 0.5) * 26 * dpr;
-    var oy = (mouse.y - 0.5) * 26 * dpr;
+    var ox = (mx - 0.5) * 20 * dpr;
+    var oy = (my - 0.5) * 20 * dpr;
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
-      s.tw += s.ts;
-      var alpha = s.a * (0.65 + 0.35 * Math.sin(s.tw));
-      ctx.beginPath();
-      ctx.arc(s.x + ox * s.z, s.y + oy * s.z, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(220, 218, 255, " + alpha.toFixed(3) + ")";
-      ctx.fill();
-      s.y -= 0.05 * s.z * dpr;
+      s.tw += s.ts * dt;
+      s.y -= 6 * s.z * dpr * dt;
       if (s.y < -4) s.y = canvas.height + 4;
+      ctx.beginPath();
+      ctx.arc(s.x + ox * s.z, s.y + oy * s.z, s.r, 0, 6.2832);
+      ctx.fillStyle = "rgba(1,50,48," + (s.a * (0.7 + 0.3 * Math.sin(s.tw))).toFixed(3) + ")";
+      ctx.fill();
     }
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(frame);
   }
 
-  window.addEventListener("resize", resize);
-  window.addEventListener("mousemove", function (e) {
-    mouse.x = e.clientX / window.innerWidth;
-    mouse.y = e.clientY / window.innerHeight;
-    parallax();
-  });
+  function start() {
+    if (running || reduced) return;
+    running = true;
+    lastT = 0;
+    rafId = requestAnimationFrame(frame);
+  }
 
+  function stop() {
+    running = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+
+  var pending = false;
   function parallax() {
-    var layers = document.querySelectorAll(".layer");
-    for (var i = 0; i < layers.length; i++) {
-      var d = parseFloat(layers[i].getAttribute("data-depth")) || 8;
-      layers[i].style.transform =
-        "translate(" + ((mouse.x - 0.5) * d) + "px, " + ((mouse.y - 0.5) * d) + "px)";
-    }
+    if (pending || reduced) return;
+    pending = true;
+    requestAnimationFrame(function () {
+      pending = false;
+      for (var i = 0; i < layers.length; i++) {
+        var d = parseFloat(layers[i].getAttribute("data-depth")) || 8;
+        layers[i].style.transform = "translate3d(" + ((mx - 0.5) * d).toFixed(1) + "px," + ((my - 0.5) * d).toFixed(1) + "px,0)";
+      }
+    });
   }
 
-  function polar(cx, cy, r, deg) {
+  window.addEventListener("resize", function () { build(); }, { passive: true });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop();
+    else if (visible) start();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) start();
+      else stop();
+    }, { threshold: 0.05 }).observe(hero);
+  }
+
+  var moveTimer = 0;
+  window.addEventListener("mousemove", function (e) {
+    mx = e.clientX / window.innerWidth;
+    my = e.clientY / window.innerHeight;
+    if (!moveTimer) {
+      moveTimer = setTimeout(function () { moveTimer = 0; parallax(); }, 32);
+    }
+  }, { passive: true });
+
+  function polar(r, deg) {
     var rad = (deg - 90) * Math.PI / 180;
-    return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+    return [300 + r * Math.cos(rad), 300 + r * Math.sin(rad)];
   }
 
   function buildRing(id, r, items, cls) {
     var g = document.getElementById(id);
     var ns = "http://www.w3.org/2000/svg";
     for (var i = 0; i < items.length; i++) {
-      var p = polar(300, 300, r, i * 360 / items.length);
+      var p = polar(r, i * 360 / items.length);
       var t = document.createElementNS(ns, "text");
       t.setAttribute("x", p[0].toFixed(1));
       t.setAttribute("y", p[1].toFixed(1));
@@ -788,32 +750,38 @@
   var ns = "http://www.w3.org/2000/svg";
   for (var j = 0; j < 36; j++) {
     var deg = j * 10;
-    var p1 = polar(300, 300, 146, deg);
-    var p2 = polar(300, 300, j % 9 === 0 ? 138 : 142, deg);
+    var p1 = polar(146, deg);
+    var p2 = polar(j % 9 === 0 ? 138 : 142, deg);
     var l = document.createElementNS(ns, "line");
     l.setAttribute("x1", p1[0].toFixed(1));
     l.setAttribute("y1", p1[1].toFixed(1));
     l.setAttribute("x2", p2[0].toFixed(1));
     l.setAttribute("y2", p2[1].toFixed(1));
-    l.setAttribute("stroke", j % 9 === 0 ? "rgba(124,108,255,0.8)" : "rgba(255,255,255,0.22)");
-    l.setAttribute("stroke-width", j % 9 === 0 ? "1.6" : "1");
+    l.setAttribute("stroke", j % 9 === 0 ? "#ff6a1f" : "#01323057");
+    l.setAttribute("stroke-width", j % 9 === 0 ? "1.8" : "1");
     l.setAttribute("stroke-linecap", "round");
     ticks.appendChild(l);
   }
 
-  resize();
-  if (!reduced) tick();
+  build();
+  start();
 
   var btn = document.getElementById("magnetic");
+  var btnPending = false;
   btn.addEventListener("mousemove", function (e) {
-    var r = btn.getBoundingClientRect();
-    var x = e.clientX - r.left - r.width / 2;
-    var y = e.clientY - r.top - r.height / 2;
-    btn.style.transform = "translate(" + x * 0.18 + "px, " + y * 0.28 + "px)";
-  });
+    if (btnPending) return;
+    btnPending = true;
+    requestAnimationFrame(function () {
+      btnPending = false;
+      var r = btn.getBoundingClientRect();
+      var x = e.clientX - r.left - r.width / 2;
+      var y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = "translate3d(" + (x * 0.16).toFixed(1) + "px," + (y * 0.24).toFixed(1) + "px,0)";
+    });
+  }, { passive: true });
   btn.addEventListener("mouseleave", function () {
-    btn.style.transform = "translate(0, 0)";
-  });
+    btn.style.transform = "translate3d(0,0,0)";
+  }, { passive: true });
 })();
 </script>
 
