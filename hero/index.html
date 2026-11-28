@@ -26,7 +26,6 @@
     --serif: "Lora", "Iowan Old Style", Palatino, Georgia, serif;
     --sans: "Raleway", -apple-system, "Segoe UI", Roboto, sans-serif;
     --ease: cubic-bezier(.22, .61, .36, 1);
-    --ease-out: cubic-bezier(.23, 1, .32, 1);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -135,10 +134,10 @@
     z-index: 1;
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: center;
     gap: clamp(24px, 4vw, 64px);
-    padding: 8px clamp(20px, 5vw, 72px) 40px;
+    padding: 8px clamp(20px, 5vw, 72px) 24px;
     max-width: 1280px;
     width: 100%;
     margin: 0 auto;
@@ -177,7 +176,7 @@
   .title {
     margin-top: 24px;
     font-family: var(--serif);
-    font-size: clamp(44px, 6.2vw, 88px);
+    font-size: clamp(42px, 5.8vw, 82px);
     line-height: 1.04;
     font-weight: 600;
     letter-spacing: -0.015em;
@@ -320,93 +319,17 @@
 
   .emblem {
     position: relative;
-    width: min(44vw, 540px);
-    aspect-ratio: 1;
+    width: min(40vw, 470px);
+    aspect-ratio: 3 / 4;
     justify-self: center;
   }
 
-  .emblem svg { width: 100%; height: 100%; overflow: visible; }
-
-  .ring, .orbit, .orbit__in { transform-box: view-box; transform-origin: 300px 300px; }
-
-  .ring__track { fill: none; stroke: var(--pine-18); stroke-width: 1; }
-
-  .zline {
-    stroke: var(--pine-18);
-    stroke-width: 1;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-
-  .zname {
-    font-family: var(--sans);
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    fill: var(--pine-56);
-    text-anchor: middle;
-    dominant-baseline: central;
-    opacity: 0;
-  }
-
-  .digit {
-    font-family: var(--serif);
-    font-size: 21px;
-    font-weight: 500;
-    fill: var(--pine-34);
-    text-anchor: middle;
-    dominant-baseline: central;
-    opacity: 0;
-  }
-
-  .digit--hi {
-    fill: var(--signal-ink);
-    font-size: 24px;
-    font-weight: 600;
-  }
-
-  .tick { stroke: var(--pine-18); stroke-width: 1; }
-  .tick--major { stroke: var(--signal); stroke-width: 1.5; }
-
-  .planet__label {
-    font-family: var(--sans);
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    fill: var(--pine-56);
-    dominant-baseline: central;
-  }
-
-  .fig-part {
-    fill: var(--paper-raised);
-    stroke: var(--pine-72);
-    stroke-width: 2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-
-  .arm--l { transform-box: view-box; transform-origin: 261px 240px; }
-  .arm--r { transform-box: view-box; transform-origin: 339px 240px; }
-
-  .beam-soft, .beam-core {
-    transform-box: view-box;
-    transform-origin: 300px 478px;
-    opacity: 0;
-  }
-
-  .cdot {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .burst {
-    opacity: 0;
-    transform-box: view-box;
-    transform-origin: 300px 112px;
+  #seq {
+    width: 100%;
+    height: 100%;
+    display: block;
+    -webkit-mask-image: radial-gradient(120% 115% at 50% 46%, black 70%, transparent 99%);
+    mask-image: radial-gradient(120% 115% at 50% 46%, black 70%, transparent 99%);
   }
 
   .emblem__tag {
@@ -429,11 +352,9 @@
 
   .emblem__tag.is-on { opacity: 1; transform: translate3d(0, 0, 0); }
 
-  .emblem__tag--1 { top: 5%; right: -2%; }
-  .emblem__tag--2 { bottom: 15%; left: -6%; }
-  .emblem__tag--3 { bottom: -3%; right: 9%; }
-
-  .layer { will-change: transform; }
+  .emblem__tag--1 { top: 4%; right: -3%; }
+  .emblem__tag--2 { bottom: 16%; left: -7%; }
+  .emblem__tag--3 { bottom: -2%; right: 7%; }
 
   .scroll {
     position: relative;
@@ -443,7 +364,7 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    padding-bottom: 26px;
+    padding-bottom: 24px;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.24em;
@@ -485,7 +406,7 @@
       gap: 8px;
     }
     .emblem {
-      width: min(80vw, 400px);
+      width: min(74vw, 360px);
       order: 2;
       margin-top: 6px;
     }
@@ -554,79 +475,10 @@
       </div>
 
       <div class="emblem" id="emblem">
-        <div class="layer" data-depth="9">
-          <svg viewBox="0 0 600 600" aria-hidden="true">
-            <defs>
-              <radialGradient id="burstGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ff6a1f" stop-opacity="0.45"/>
-                <stop offset="45%" stop-color="#ff6a1f" stop-opacity="0.15"/>
-                <stop offset="100%" stop-color="#ff6a1f" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="beamSoft" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stop-color="#ff6a1f" stop-opacity="0.4"/>
-                <stop offset="55%" stop-color="#ff6a1f" stop-opacity="0.18"/>
-                <stop offset="100%" stop-color="#ff6a1f" stop-opacity="0.04"/>
-              </linearGradient>
-              <linearGradient id="beamCore" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stop-color="#ff6a1f" stop-opacity="0.85"/>
-                <stop offset="60%" stop-color="#ff6a1f" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="#b93f0c" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-
-            <circle cx="300" cy="300" r="286" class="ring__track"/>
-            <circle cx="300" cy="300" r="240" class="ring__track"/>
-            <circle cx="300" cy="300" r="205" class="ring__track"/>
-
-            <g class="ring" id="ringZodiac">
-              <g id="zlines"></g>
-              <g id="ztext"></g>
-            </g>
-
-            <g class="ring" id="ringDeg">
-              <g id="ticks"></g>
-            </g>
-
-            <g class="ring" id="ringNums">
-              <g id="nums"></g>
-            </g>
-
-            <g id="orbits"></g>
-
-            <g id="figure">
-              <path class="fig-part arm--l" id="armL" pathLength="1" d="M254 236 C246 254 243 274 244 294 C244 318 242 342 239 358 C237 366 236 371 239 374 C246 375 250 370 251 362 C254 342 256 318 257 296 C258 278 261 260 267 246 Z"/>
-              <path class="fig-part arm--r" id="armR" pathLength="1" d="M346 236 C354 254 357 274 356 294 C356 318 358 342 361 358 C363 366 364 371 361 374 C354 375 350 370 349 362 C346 342 344 318 343 296 C342 278 339 260 333 246 Z"/>
-              <path class="fig-part" id="legL" pathLength="1" d="M272 350 C268 380 266 410 270 440 C272 455 273 462 273 466 L293 466 C293 450 294 420 296 390 L297 362 C290 360 280 356 272 350 Z"/>
-              <path class="fig-part" id="legR" pathLength="1" d="M328 350 C332 380 334 410 330 440 C328 455 327 462 327 466 L307 466 C307 450 306 420 304 390 L303 362 C310 360 320 356 328 350 Z"/>
-              <path class="fig-part" id="torso" pathLength="1" d="M294 221 C278 224 264 228 260 238 C256 260 260 282 272 298 C267 315 266 332 272 346 L276 356 C284 360 292 361 300 361 C308 361 316 360 324 356 L328 346 C334 332 333 315 328 298 C340 282 344 260 340 238 C336 228 322 224 306 221 Z"/>
-              <path class="fig-part" id="neck" pathLength="1" d="M293 209 L293 222 L307 222 L307 209 Z"/>
-              <ellipse class="fig-part" id="head" pathLength="1" cx="300" cy="190" rx="16" ry="20"/>
-            </g>
-
-            <g id="energy">
-              <rect class="beam-soft" id="beamSoft" x="289" y="90" width="22" height="388" rx="11" fill="url(#beamSoft)"/>
-              <rect class="beam-core" id="beamCore" x="296.5" y="90" width="7" height="388" rx="3.5" fill="url(#beamCore)"/>
-              <g id="sparks"></g>
-              <g id="cdots">
-                <g class="cdot" data-y="192"><circle cx="300" cy="192" r="9" fill="#ff6a1f24"/><circle cx="300" cy="192" r="4.5" fill="#ff6a1f"/></g>
-                <g class="cdot" data-y="244"><circle cx="300" cy="244" r="9" fill="#ff6a1f24"/><circle cx="300" cy="244" r="4.5" fill="#ff6a1f"/></g>
-                <g class="cdot" data-y="300"><circle cx="300" cy="300" r="9" fill="#ff6a1f24"/><circle cx="300" cy="300" r="4.5" fill="#ff6a1f"/></g>
-                <g class="cdot" data-y="368"><circle cx="300" cy="368" r="9" fill="#ff6a1f24"/><circle cx="300" cy="368" r="4.5" fill="#ff6a1f"/></g>
-                <g class="cdot" data-y="428"><circle cx="300" cy="428" r="9" fill="#ff6a1f24"/><circle cx="300" cy="428" r="4.5" fill="#ff6a1f"/></g>
-              </g>
-              <g class="burst" id="burst">
-                <circle cx="300" cy="112" r="52" fill="url(#burstGlow)"/>
-                <circle cx="300" cy="112" r="30" fill="none" stroke="#b93f0c" stroke-width="1"/>
-              </g>
-            </g>
-          </svg>
-        </div>
-
-        <div class="layer" data-depth="16">
-          <div class="emblem__tag emblem__tag--1" id="tag1">Нумерология · Личный год 9</div>
-          <div class="emblem__tag emblem__tag--2" id="tag2">Натальная карта · Асцендент 0,05°</div>
-          <div class="emblem__tag emblem__tag--3" id="tag3">Human Design · Тип · Ворота</div>
-        </div>
+        <canvas id="seq" width="540" height="720" aria-hidden="true"></canvas>
+        <div class="emblem__tag emblem__tag--1" id="tag1">Нумерология · Личный год 9</div>
+        <div class="emblem__tag emblem__tag--2" id="tag2">Натальная карта · Асцендент 0,05°</div>
+        <div class="emblem__tag emblem__tag--3" id="tag3">Human Design · Тип · Ворота</div>
       </div>
     </div>
 
@@ -640,7 +492,6 @@
 <script>
 (function () {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hero = document.getElementById("hero");
   var canvas = document.getElementById("stars");
@@ -648,125 +499,37 @@
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   var stars = [];
 
-  function el(name, cls) {
-    var e = document.createElementNS(NS, name);
-    if (cls) e.setAttribute("class", cls);
-    return e;
-  }
-
-  function polar(r, deg) {
-    var rad = (deg - 90) * Math.PI / 180;
-    return [300 + r * Math.cos(rad), 300 + r * Math.sin(rad)];
-  }
+  var seq = document.getElementById("seq");
+  var sctx = seq.getContext("2d");
+  var FRAMES = 78;
+  var frames = [];
+  var loaded = 0;
+  var currentIdx = -1;
 
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function phase(p, a, b) { return clamp01((p - a) / (b - a)); }
-  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-  var zlines = [], znames = [], digitsEls = [], planets = [], sparks = [], cdots = [];
-
-  function buildZodiac() {
-    var names = ["Овен", "Телец", "Близнецы", "Рак", "Лев", "Дева", "Весы", "Скорпион", "Стрелец", "Козерог", "Водолей", "Рыбы"];
-    var lines = document.getElementById("zlines");
-    var texts = document.getElementById("ztext");
-    for (var i = 0; i < 12; i++) {
-      var a = i * 30;
-      var p1 = polar(240, a);
-      var p2 = polar(286, a);
-      var l = el("line", "zline");
-      l.setAttribute("x1", p1[0].toFixed(1));
-      l.setAttribute("y1", p1[1].toFixed(1));
-      l.setAttribute("x2", p2[0].toFixed(1));
-      l.setAttribute("y2", p2[1].toFixed(1));
-      l.setAttribute("pathLength", "1");
-      lines.appendChild(l);
-      zlines.push(l);
-
-      var am = a + 15;
-      var pm = polar(263, am);
-      var t = el("text", "zname");
-      t.setAttribute("x", pm[0].toFixed(1));
-      t.setAttribute("y", pm[1].toFixed(1));
-      t.setAttribute("transform", "rotate(" + am + " " + pm[0].toFixed(1) + " " + pm[1].toFixed(1) + ")");
-      t.textContent = names[i].toUpperCase();
-      texts.appendChild(t);
-      znames.push(t);
+  function preload() {
+    for (var i = 0; i < FRAMES; i++) {
+      (function (idx) {
+        var im = new Image();
+        im.decoding = "async";
+        im.onload = function () {
+          loaded++;
+          if (idx === currentIdx) drawFrame(idx);
+        };
+        im.src = "frames/f" + (idx < 10 ? "0" + idx : idx) + ".webp";
+        frames[idx] = im;
+      })(i);
     }
   }
 
-  function buildTicks() {
-    var g = document.getElementById("ticks");
-    for (var j = 0; j < 72; j++) {
-      var a = j * 5;
-      var major = j % 6 === 0;
-      var p1 = polar(major ? 223 : 227, a);
-      var p2 = polar(235, a);
-      var l = el("line", major ? "tick tick--major" : "tick");
-      l.setAttribute("x1", p1[0].toFixed(1));
-      l.setAttribute("y1", p1[1].toFixed(1));
-      l.setAttribute("x2", p2[0].toFixed(1));
-      l.setAttribute("y2", p2[1].toFixed(1));
-      l.setAttribute("stroke-linecap", "round");
-      g.appendChild(l);
-    }
-  }
-
-  function buildDigits() {
-    var g = document.getElementById("nums");
-    var digits = ["9", "1", "2", "3", "4", "5", "6", "7", "8"];
-    for (var i = 0; i < 9; i++) {
-      var a = i * 40;
-      var p = polar(186, a);
-      var t = el("text", i === 0 ? "digit digit--hi" : "digit");
-      t.setAttribute("x", p[0].toFixed(1));
-      t.setAttribute("y", p[1].toFixed(1));
-      t.setAttribute("transform", "rotate(" + a + " " + p[0].toFixed(1) + " " + p[1].toFixed(1) + ")");
-      t.textContent = digits[i];
-      g.appendChild(t);
-      digitsEls.push(t);
-    }
-  }
-
-  function buildPlanets() {
-    var data = [
-      { name: "Солнце", speed: 1.4, color: "#ff6a1f", r: 4.5 },
-      { name: "Луна", speed: 2.1, color: "#0132308f", r: 3.4 },
-      { name: "Меркурий", speed: 3.2, color: "#b93f0c", r: 3 }
-    ];
-    var root = document.getElementById("orbits");
-    for (var i = 0; i < data.length; i++) {
-      var d = data[i];
-      var o = el("g", "orbit");
-      var inner = el("g", "orbit__in");
-      var c = el("circle");
-      c.setAttribute("cx", "300");
-      c.setAttribute("cy", "14");
-      c.setAttribute("r", d.r);
-      c.setAttribute("fill", d.color);
-      var label = el("text", "planet__label");
-      label.setAttribute("x", d.r > 3.6 ? "311" : "308");
-      label.setAttribute("y", "14");
-      label.textContent = d.name;
-      inner.appendChild(c);
-      inner.appendChild(label);
-      o.appendChild(inner);
-      root.appendChild(o);
-      planets.push({ g: o, inner: inner, speed: d.speed, off: i * 0.35 });
-    }
-  }
-
-  function buildSparks() {
-    var root = document.getElementById("sparks");
-    for (var i = 0; i < 9; i++) {
-      var c = el("circle");
-      c.setAttribute("cx", (293 + Math.random() * 14).toFixed(1));
-      c.setAttribute("cy", "478");
-      c.setAttribute("r", (1.8 + Math.random() * 1.3).toFixed(2));
-      c.setAttribute("fill", "#ff6a1f");
-      c.style.opacity = "0";
-      root.appendChild(c);
-      sparks.push({ el: c, base: Math.random(), speed: 0.9 + Math.random() * 1.1 });
-    }
+  function drawFrame(idx) {
+    currentIdx = idx;
+    var im = frames[idx];
+    if (!im || !im.complete || !im.naturalWidth) return;
+    sctx.clearRect(0, 0, seq.width, seq.height);
+    sctx.drawImage(im, 0, 0, seq.width, seq.height);
   }
 
   function buildStars() {
@@ -800,113 +563,28 @@
     }
   }
 
-  var refs = {
-    emblem: document.getElementById("emblem"),
-    ringZ: document.getElementById("ringZodiac"),
-    ringD: document.getElementById("ringDeg"),
-    ringN: document.getElementById("ringNums"),
-    armL: document.getElementById("armL"),
-    armR: document.getElementById("armR"),
-    head: document.getElementById("head"),
-    neck: document.getElementById("neck"),
-    torso: document.getElementById("torso"),
-    legL: document.getElementById("legL"),
-    legR: document.getElementById("legR"),
-    beamSoft: document.getElementById("beamSoft"),
-    beamCore: document.getElementById("beamCore"),
-    burst: document.getElementById("burst"),
-    hint: document.getElementById("scrollHint"),
-    tags: [
-      document.getElementById("tag1"),
-      document.getElementById("tag2"),
-      document.getElementById("tag3")
-    ]
-  };
-
-  var figParts = [
-    { el: refs.head, a: 0.03, b: 0.15 },
-    { el: refs.neck, a: 0.06, b: 0.16 },
-    { el: refs.torso, a: 0.05, b: 0.24 },
-    { el: refs.legL, a: 0.12, b: 0.28 },
-    { el: refs.legR, a: 0.12, b: 0.28 },
-    { el: refs.armL, a: 0.16, b: 0.34 },
-    { el: refs.armR, a: 0.16, b: 0.34 }
+  var emblem = document.getElementById("emblem");
+  var hint = document.getElementById("scrollHint");
+  var tags = [
+    document.getElementById("tag1"),
+    document.getElementById("tag2"),
+    document.getElementById("tag3")
   ];
-
-  document.querySelectorAll(".cdot").forEach(function (g) {
-    cdots.push({ el: g, y: parseFloat(g.getAttribute("data-y")) });
-  });
 
   function update() {
     var total = hero.offsetHeight - window.innerHeight;
     var p = total > 0 ? clamp01((window.scrollY || 0) / total) : 1;
     if (reduced) p = 1;
 
-    refs.emblem.style.opacity = (0.3 + 0.7 * phase(p, 0, 0.08)).toFixed(3);
-    refs.hint.style.opacity = (1 - phase(p, 0.02, 0.12)).toFixed(3);
+    emblem.style.opacity = (0.3 + 0.7 * phase(p, 0, 0.06)).toFixed(3);
+    hint.style.opacity = (1 - phase(p, 0.02, 0.12)).toFixed(3);
 
-    refs.ringZ.style.transform = "rotate(" + (p * 130).toFixed(2) + "deg)";
-    refs.ringD.style.transform = "rotate(" + (p * 300).toFixed(2) + "deg)";
-    refs.ringN.style.transform = "rotate(" + (-p * 190).toFixed(2) + "deg)";
-
-    for (var i = 0; i < planets.length; i++) {
-      var pl = planets[i];
-      var ang = (pl.off + p * pl.speed) * 360;
-      pl.g.style.transform = "rotate(" + ang.toFixed(2) + "deg)";
-      pl.inner.style.transform = "rotate(" + (-ang).toFixed(2) + "deg)";
-    }
-
-    for (i = 0; i < zlines.length; i++) {
-      var ph = phase(p, 0.02 + i * 0.012, 0.16 + i * 0.012);
-      zlines[i].style.strokeDashoffset = (1 - ph).toFixed(3);
-      znames[i].style.opacity = phase(p, 0.08 + i * 0.01, 0.2 + i * 0.01).toFixed(3);
-    }
-
-    for (i = 0; i < digitsEls.length; i++) {
-      digitsEls[i].style.opacity = phase(p, 0.12 + i * 0.02, 0.26 + i * 0.02).toFixed(3);
-    }
-
-    for (i = 0; i < figParts.length; i++) {
-      var fp = figParts[i];
-      var q = phase(p, fp.a, fp.b);
-      fp.el.style.strokeDashoffset = (1 - q).toFixed(3);
-      fp.el.style.fillOpacity = clamp01((q - 0.55) / 0.45).toFixed(3);
-    }
-
-    var ap = ease(phase(p, 0.36, 0.64));
-    refs.armL.style.transform = "rotate(" + (ap * 150).toFixed(2) + "deg)";
-    refs.armR.style.transform = "rotate(" + (-ap * 150).toFixed(2) + "deg)";
-
-    var bp = phase(p, 0.5, 0.8);
-    refs.beamSoft.style.transform = "scaleY(" + bp.toFixed(4) + ")";
-    refs.beamCore.style.transform = "scaleY(" + bp.toFixed(4) + ")";
-    refs.beamSoft.style.opacity = Math.min(1, bp * 2).toFixed(3);
-    refs.beamCore.style.opacity = Math.min(1, bp * 2).toFixed(3);
-
-    var act = phase(p, 0.5, 0.9);
-    var beamH = bp * 390;
-    for (i = 0; i < sparks.length; i++) {
-      var sp = sparks[i];
-      var life = (sp.base + p * sp.speed) % 1;
-      var y = 478 - life * 378;
-      sp.el.setAttribute("cy", y.toFixed(1));
-      sp.el.style.opacity = (act * Math.sin(life * Math.PI)).toFixed(3);
-    }
-
-    for (i = 0; i < cdots.length; i++) {
-      var cd = cdots[i];
-      var o = clamp01((beamH - (478 - cd.y)) / 25);
-      cd.el.style.opacity = o.toFixed(3);
-      cd.el.style.transform = "scale(" + (0.6 + 0.5 * o).toFixed(3) + ")";
-    }
-
-    var bu = phase(p, 0.74, 0.92);
-    refs.burst.style.opacity = bu.toFixed(3);
-    refs.burst.style.transform = "scale(" + (0.7 + 0.3 * bu).toFixed(3) + ")";
+    var idx = Math.round(p * (FRAMES - 1));
+    if (idx !== currentIdx) drawFrame(idx);
 
     var th = [0.55, 0.66, 0.76];
-    for (i = 0; i < refs.tags.length; i++) {
-      refs.tags[i].classList.toggle("is-on", p > th[i]);
+    for (var i = 0; i < tags.length; i++) {
+      tags[i].classList.toggle("is-on", p > th[i]);
     }
 
     drawStars();
@@ -928,12 +606,8 @@
     update();
   }, { passive: true });
 
-  buildZodiac();
-  buildTicks();
-  buildDigits();
-  buildPlanets();
-  buildSparks();
   buildStars();
+  preload();
   update();
 
   var btn = document.getElementById("magnetic");
